@@ -104,13 +104,13 @@ namespace QuanLyBanHang.Forms
 
             txtMoTa.DataBindings.Clear();
             txtMoTa.DataBindings.Add("Text", bindingSource, "MoTa", false, DataSourceUpdateMode.Never);
-            
+
             numSoLuong.DataBindings.Clear();
             numSoLuong.DataBindings.Add("Value", bindingSource, "SoLuong", false, DataSourceUpdateMode.Never);
 
             numDonGia.DataBindings.Clear();
             numDonGia.DataBindings.Add("Value", bindingSource, "DonGia", false, DataSourceUpdateMode.Never);
-          
+
             picHinhAnh.DataBindings.Clear();
             Binding hinhAnh = new Binding("ImageLocation", bindingSource, "HinhAnh");
             hinhAnh.Format += (s, e) =>
@@ -135,8 +135,33 @@ namespace QuanLyBanHang.Forms
                     e.FormattingApplied = true;
                 }
             }
+            /**if (dataGridView.Columns[e.ColumnIndex].Name != "HinhAnh")
+                return;
+
+            string fileName = dataGridView.Rows[e.RowIndex].Cells["HinhAnh"].Value?.ToString();
+
+            if (string.IsNullOrEmpty(fileName))
+                return;
+
+            string path = Path.Combine(imagesFolder, fileName);
+            if (!File.Exists(path))
+                return;
+
+            using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read))
+            using (var img = Image.FromStream(fs))
+            {
+                e.Value = new Bitmap(img, 24, 24);
+            }
+
+            e.FormattingApplied = true;**/
 
         }
+
+        private void dataGridView_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            e.ThrowException = false;
+        }
+
 
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -235,6 +260,54 @@ namespace QuanLyBanHang.Forms
                 context.SaveChanges();
                 frmSanPham_Load(sender, e);
             }
+        }
+
+        private void btnXoayAnh_Click(object sender, EventArgs e)
+        {
+            if (dataGridView.CurrentRow == null)
+                return;
+
+            var item = dataGridView.CurrentRow.DataBoundItem as DanhSachSanPham;
+            if (item == null || string.IsNullOrEmpty(item.HinhAnh))
+                return;
+
+            string path = Path.Combine(imagesFolder, item.HinhAnh);
+            if (!File.Exists(path))
+                return;
+
+            using (Bitmap bmp = new Bitmap(path))
+            {
+                bmp.RotateFlip(RotateFlipType.Rotate90FlipNone);
+                bmp.Save(path);
+            }
+
+            picHinhAnh.ImageLocation = path;
+            dataGridView.Refresh();
+        }
+
+        private void btnXoaAnh_Click(object sender, EventArgs e)
+        {
+            if (dataGridView.CurrentRow == null)
+                return;
+
+            var item = dataGridView.CurrentRow.DataBoundItem as DanhSachSanPham;
+            if (item == null || string.IsNullOrEmpty(item.HinhAnh))
+                return;
+
+            string path = Path.Combine(imagesFolder, item.HinhAnh);
+            if (File.Exists(path))
+                File.Delete(path);
+
+            int id = item.ID;
+            var sp = context.SanPham.Find(id);
+            if (sp != null)
+            {
+                sp.HinhAnh = null;
+                context.SaveChanges();
+            }
+
+            picHinhAnh.Image = null;
+            frmSanPham_Load(sender, e);
         }
     }
 }

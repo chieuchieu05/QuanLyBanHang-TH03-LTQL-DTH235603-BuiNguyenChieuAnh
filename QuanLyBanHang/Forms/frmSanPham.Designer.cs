@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            btnXoaAnh = new Button();
+            btnThemAnh = new Button();
+            btnXoayAnh = new Button();
             txtTimKiem = new TextBox();
             btnXuat = new Button();
             btnNhap = new Button();
@@ -57,7 +60,7 @@
             dataGridView = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
             TenLoai = new DataGridViewTextBoxColumn();
-            TenHangSanXuat = new DataGridViewTextBoxColumn();
+            HangSanXuat = new DataGridViewTextBoxColumn();
             TenSanPham = new DataGridViewTextBoxColumn();
             SoLuong = new DataGridViewTextBoxColumn();
             DonGia = new DataGridViewTextBoxColumn();
@@ -72,6 +75,9 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnXoaAnh);
+            groupBox1.Controls.Add(btnThemAnh);
+            groupBox1.Controls.Add(btnXoayAnh);
             groupBox1.Controls.Add(txtTimKiem);
             groupBox1.Controls.Add(btnXuat);
             groupBox1.Controls.Add(btnNhap);
@@ -102,6 +108,35 @@
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin sản phẩm";
+            // 
+            // btnXoaAnh
+            // 
+            btnXoaAnh.Location = new Point(892, 176);
+            btnXoaAnh.Name = "btnXoaAnh";
+            btnXoaAnh.Size = new Size(95, 39);
+            btnXoaAnh.TabIndex = 26;
+            btnXoaAnh.Text = "Xoá";
+            btnXoaAnh.UseVisualStyleBackColor = true;
+            btnXoaAnh.Click += btnXoaAnh_Click;
+            // 
+            // btnThemAnh
+            // 
+            btnThemAnh.Location = new Point(892, 128);
+            btnThemAnh.Name = "btnThemAnh";
+            btnThemAnh.Size = new Size(95, 39);
+            btnThemAnh.TabIndex = 25;
+            btnThemAnh.Text = "Thêm";
+            btnThemAnh.UseVisualStyleBackColor = true;
+            // 
+            // btnXoayAnh
+            // 
+            btnXoayAnh.Location = new Point(892, 83);
+            btnXoayAnh.Name = "btnXoayAnh";
+            btnXoayAnh.Size = new Size(95, 39);
+            btnXoayAnh.TabIndex = 24;
+            btnXoayAnh.Text = "Xoay";
+            btnXoayAnh.UseVisualStyleBackColor = true;
+            btnXoayAnh.Click += btnXoayAnh_Click;
             // 
             // txtTimKiem
             // 
@@ -212,7 +247,7 @@
             // 
             btnDoiAnh.Location = new Point(892, 42);
             btnDoiAnh.Name = "btnDoiAnh";
-            btnDoiAnh.Size = new Size(110, 46);
+            btnDoiAnh.Size = new Size(95, 39);
             btnDoiAnh.TabIndex = 13;
             btnDoiAnh.Text = "Đổi ảnh";
             btnDoiAnh.UseVisualStyleBackColor = true;
@@ -345,7 +380,7 @@
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenLoai, TenHangSanXuat, TenSanPham, SoLuong, DonGia, HinhAnh });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenLoai, HangSanXuat, TenSanPham, SoLuong, DonGia, HinhAnh });
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 23);
             dataGridView.MultiSelect = false;
@@ -368,12 +403,12 @@
             TenLoai.MinimumWidth = 6;
             TenLoai.Name = "TenLoai";
             // 
-            // TenHangSanXuat
+            // HangSanXuat
             // 
-            TenHangSanXuat.DataPropertyName = "TenHangSanXuat";
-            TenHangSanXuat.HeaderText = "Hãng sản xuất";
-            TenHangSanXuat.MinimumWidth = 6;
-            TenHangSanXuat.Name = "TenHangSanXuat";
+            HangSanXuat.DataPropertyName = "TenHangSanXuat";
+            HangSanXuat.HeaderText = "Hãng sản xuất";
+            HangSanXuat.MinimumWidth = 6;
+            HangSanXuat.Name = "HangSanXuat";
             // 
             // TenSanPham
             // 
@@ -398,10 +433,11 @@
             // 
             // HinhAnh
             // 
-            HinhAnh.DataPropertyName = "HinhAnh";
             HinhAnh.HeaderText = "Hình ảnh";
             HinhAnh.MinimumWidth = 6;
             HinhAnh.Name = "HinhAnh";
+            HinhAnh.Resizable = DataGridViewTriState.True;
+            HinhAnh.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // frmSanPham
             // 
@@ -450,14 +486,17 @@
         private Button btnSua;
         private Button btnThem;
         private GroupBox groupBox2;
+        private TextBox txtTimKiem;
+        private Button btnXoaAnh;
+        private Button btnThemAnh;
+        private Button btnXoayAnh;
         private DataGridView dataGridView;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn TenLoai;
-        private DataGridViewTextBoxColumn TenHangSanXuat;
+        private DataGridViewTextBoxColumn HangSanXuat;
         private DataGridViewTextBoxColumn TenSanPham;
         private DataGridViewTextBoxColumn SoLuong;
         private DataGridViewTextBoxColumn DonGia;
         private DataGridViewImageColumn HinhAnh;
-        private TextBox txtTimKiem;
     }
 }
